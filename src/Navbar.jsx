@@ -1,65 +1,75 @@
-import { useState, useEffect } from "react";
-import "./Navbar.css"; // 👈 import CSS
+import { useEffect, useState } from "react";
+import "./Navbar.css";
 
-function capitalizeWords(str) {
-    return str
-        .split(" ")
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
-}
+const menuItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "work", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
+];
 
 function Navbar() {
-    const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState("home");
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    useEffect(() => {
-        /*
-            This function gets all sections and iterates them
-            to find the currently active section. Then it uses 
-            the setActiveSection method to the activeSession field.
-        */
-        function handleScroll() {
-            const sections = document.querySelectorAll("section");
-            let current = "";
-
-            sections.forEach((section) => {
-                const sectionTop = section.offsetTop - 60;
-                if (window.scrollY >= sectionTop) {
-                    current = section.getAttribute("id");
-                }
-            });
-
-            setActiveSection(current);
-        }
-
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    const menuItems = ["home", "work", "education", "projects", "contact"];
-
-    return (
-        <nav className="navbar">
-            {/* 👈 Left side logo/name */}
-            <div className="navbar-logo">
-                <a className='navbar-text' href='#home'>Ashkin Fino R</a>
-            </div>
-
-            {/* 👈 Right side menu */}
-            <div className="navbar-links">
-                {menuItems.map((id) => {
-                    return (
-                        <a
-                        key={id}
-                        href={`#${id.replace(" ", "-")}`}
-                        className={`navbar-link ${activeSection === id.replace(" ", "-") ? "active" : ""}`}
-                        >
-                            {capitalizeWords(id)}
-                        </a>
-                    );
-                })}
-            </div>
-        </nav>
+  useEffect(() => {
+    const sections = menuItems
+      .map(({ id }) => document.getElementById(id))
+      .filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.15, 0.4, 0.7] },
     );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("nav-menu-open", menuOpen);
+    return () => document.body.classList.remove("nav-menu-open");
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className="navbar">
+      <a className="navbar-brand" href="#home" onClick={closeMenu} aria-label="Ashkin Fino R, home">
+        <span className="navbar-brand-mark">A<span>.</span></span>
+        <span className="navbar-brand-name">Ashkin Fino R</span>
+      </a>
+      <button
+        className={`navbar-toggle ${menuOpen ? "is-open" : ""}`}
+        type="button"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span /><span /><span />
+      </button>
+      <nav id="primary-navigation" className={`navbar-links ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
+        {menuItems.map(({ id, label }) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            onClick={closeMenu}
+            className={`navbar-link ${activeSection === id ? "active" : ""}`}
+            aria-current={activeSection === id ? "location" : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+  );
 }
 
 export default Navbar;

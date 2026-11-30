@@ -1,50 +1,64 @@
-import React from "react";
 import { useState } from "react";
 import "./WorkExperience.css";
 import experiences from "./data/work_experience.json";
 
 function WorkExperience() {
-    const [expandedIndex, setExpandedIndex] = useState(null);
+  const [expandedId, setExpandedId] = useState(experiences[0]?.id ?? null);
 
-    const toggleExpand = (index) => {
-        setExpandedIndex(expandedIndex === index ? null : index);
-    };
-
-    return (
-        <section id="work" className="experience-section">
-            <h2 className="section-title">Work Experience</h2>
-            <div className="timeline">
-                {experiences.map((exp, index) => (
-                    <div key={index} className="timeline-item">
-                        <div className="timeline-card-separator">
-                            {/* Date label */}
-                            <div className="timeline-date">{exp.end}</div>
-                
-                            {/* Horizontal line */}
-                            <div className="timeline-connector"></div>
+  return (
+    <section id="work" className="section experience-section">
+      <div className="container">
+        <div className="experience-heading">
+          <p className="section-kicker">Where I’ve worked</p>
+          <h2 className="section-title">Experience</h2>
+          <p className="section-description">
+            Building and integrating software across scientific data platforms,
+            backend services, and cloud environments.
+          </p>
+        </div>
+        <div className="experience-timeline">
+          {experiences.map((experience) => {
+            const expanded = expandedId === experience.id;
+            return (
+              <article className={`experience-item ${expanded ? "is-expanded" : ""}`} key={experience.id}>
+                <div className="experience-marker" aria-hidden="true"><span /></div>
+                <div className="experience-card surface-card">
+                  <button
+                    className="experience-card-toggle"
+                    type="button"
+                    aria-expanded={expanded}
+                    onClick={() => setExpandedId(expanded ? null : experience.id)}
+                  >
+                    <span className="experience-card-main">
+                      <span className="experience-company">{experience.company}</span>
+                      <span className="experience-role">{experience.title}</span>
+                      <span className="experience-period">{experience.duration}</span>
+                    </span>
+                    <span className="experience-toggle-icon" aria-hidden="true">{expanded ? "−" : "+"}</span>
+                  </button>
+                  {expanded && (
+                    <div className="experience-details">
+                      <p>{experience.summary}</p>
+                      <ul>
+                        {experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                      </ul>
+                      <div className="experience-tech">
+                        <span className="experience-tech-label">Technologies</span>
+                        <div className="experience-tags">
+                          {experience.technologies.map((technology) => <span key={technology}>{technology}</span>)}
                         </div>
-
-                        {/* Card */}
-                        <div className={`timeline-card ${expandedIndex === index ? "expanded" : ""}`}
-                        onClick={() => toggleExpand(index)}>
-                            <h3>{exp.title}</h3>
-                            <h4>{exp.company}</h4>
-                            <h5>{exp.duration}</h5>
-                            {expandedIndex === index && <p>{exp.expandedText}</p>}
-                            {expandedIndex === index && <p dangerouslySetInnerHTML={{ __html: exp["skills used"] }} />}
-                        </div>
+                      </div>
                     </div>
-                ))}
-                <div className="timeline-card-separator">
-                    {/* Date label */}
-                    <div className="timeline-date">June 2023</div>
-        
-                    {/* Horizontal line */}
-                    <div className="timeline-connector"></div>
+                  )}
                 </div>
-            </div>
-        </section>
-    );
+                <span className="experience-date">{experience.period}</span>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default WorkExperience;
