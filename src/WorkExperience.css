@@ -1,4 +1,4 @@
-.experience-section { background: var(--color-bg); overflow: hidden; }
+ .experience-section { background: var(--color-bg); overflow: hidden; }
 .experience-heading { max-width: 650px; margin-bottom: 3.5rem; }
 .experience-heading .section-kicker { margin-bottom: 1rem; }
 .experience-heading .section-description { margin-top: 1rem; }
@@ -83,12 +83,17 @@
   display: grid;
   width: 1.85rem;
   height: 1.85rem;
-  flex: 0 0 auto;
+  flex: 0 0 1.85rem;
+  box-sizing: border-box;
   place-items: center;
+  padding: 0;
   border: 1px solid var(--color-border);
   border-radius: 50%;
   color: var(--color-accent);
   font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
 }
 .experience-details { padding: 0 1.3rem 1.35rem; animation: experience-details-in 260ms ease both; }
 .experience-details > p { color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: 1.75; }
