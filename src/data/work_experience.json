@@ -15,11 +15,24 @@
     "technologies": ["Python", "SQL", "AWS", "Benchling", "Waters Empower", "REST APIs", "Event-driven integrations"]
   },
   {
+    "id": "zifo-analyst",
+    "title": "Analyst",
+    "company": "Zifo R&D Solutions",
+    "period": "Jun 2025 — Mar 2026",
+    "duration": "June 2025 — March 2026",
+    "summary": "Worked on laboratory data platform migration and software quality automation, using APIs, Python, and JavaScript-based tooling.",
+    "highlights": [
+      "Developed data migration utilities to move information from a legacy archival system into SAPIO LIMS.",
+      "Designed and implemented automated regression testing scripts for a Node.js repository."
+    ],
+    "technologies": ["Python", "JavaScript", "Node.js", "SAPIO LIMS", "REST APIs", "Git", "Bitbucket", "Jira"]
+  },
+  {
     "id": "zifo-programmer-analyst",
     "title": "Programmer Analyst",
     "company": "Zifo R&D Solutions",
-    "period": "Jul 2024 — Mar 2026",
-    "duration": "July 2024 — March 2026",
+    "period": "Jul 2024 — May 2025",
+    "duration": "July 2024 — May 2025",
     "summary": "Developed ELN migration utilities and cloud-based integrations, working with database queries, APIs, and AWS services to move and synchronize scientific data.",
     "highlights": [
       "Developed Python-based data extraction and ingestion utilities for migrating E-Notebook data to Benchling ELN.",
