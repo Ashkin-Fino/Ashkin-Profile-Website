@@ -41,6 +41,12 @@ const projects = [
     stack: ["React", "JavaScript", "Vite", "AWS S3", "CloudFront"],
     href: "https://github.com/Ashkin-Fino/Ashkin-Profile-Website",
     linkLabel: "View source code"
+  },
+  {
+    number: "04",
+    name: "Laboratory Data Quality & Lineage Platform",
+    planned: true,
+    description: "A planned platform to validate laboratory datasets, track data as it moves through ingestion pipelines, and provide searchable lineage with clear data-quality reports."
   }
 ];
 
@@ -52,34 +58,42 @@ function Projects() {
           <p className="section-kicker">Selected work</p>
           <h2 className="section-title">Projects I’ve been building</h2>
           <p className="section-description">
-            A selection of work across backend systems, AI-assisted automation,
-            and web development.
+            A selection of completed work and ideas in the pipeline across
+            backend systems, AI-assisted automation, and scientific data platforms.
           </p>
         </div>
         <div className="projects-grid">
           {projects.map((project) => (
-            <article className="project-card surface-card" key={project.number}>
+            <article className={`project-card surface-card ${project.planned ? "project-card--planned" : ""}`} key={project.number}>
               <div className="project-card-top">
                 <span className="project-number">{project.number}</span>
-                <span className="project-category">{project.category}</span>
+                {project.planned ? (
+                  <span className="project-status">Planned</span>
+                ) : (
+                  <span className="project-category">{project.category}</span>
+                )}
               </div>
               <h3>{project.name}</h3>
               <p className="project-description">{project.description}</p>
-              <div className="project-highlights">
-                <h4>What it does</h4>
-                <ul>
-                  {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                </ul>
-              </div>
-              <div className="project-stack">
-                <h4>Technology</h4>
-                <div className="project-tags">
-                  {project.stack.map((technology) => <span key={technology}>{technology}</span>)}
-                </div>
-              </div>
-              <a className="project-link" href={project.href} target="_blank" rel="noopener noreferrer">
-                {project.linkLabel} <span aria-hidden="true">↗</span>
-              </a>
+              {!project.planned && (
+                <>
+                  <div className="project-highlights">
+                    <h4>What it does</h4>
+                    <ul>
+                      {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                    </ul>
+                  </div>
+                  <div className="project-stack">
+                    <h4>Technology</h4>
+                    <div className="project-tags">
+                      {project.stack.map((technology) => <span key={technology}>{technology}</span>)}
+                    </div>
+                  </div>
+                  <a className="project-link" href={project.href} target="_blank" rel="noopener noreferrer">
+                    {project.linkLabel} <span aria-hidden="true">↗</span>
+                  </a>
+                </>
+              )}
             </article>
           ))}
         </div>
