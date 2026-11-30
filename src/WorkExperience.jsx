@@ -35,6 +35,8 @@ function WorkExperience() {
                     className="experience-card-toggle"
                     type="button"
                     aria-expanded={expanded}
+                    aria-label={`${expanded ? "Collapse" : "Expand"} details for ${experience.title}`}
+                    aria-controls={`experience-details-${experience.id}`}
                     onClick={() => setExpandedId(expanded ? null : experience.id)}
                   >
                     <span className="experience-card-main">
@@ -46,8 +48,11 @@ function WorkExperience() {
                       {expanded ? "−" : "+"}
                     </span>
                   </button>
-                  {expanded && (
-                    <div className="experience-details">
+                  <div
+                    className="experience-details"
+                    id={`experience-details-${experience.id}`}
+                    hidden={!expanded}
+                  >
                       <p>{experience.summary}</p>
                       <ul>
                         {experience.highlights.map((highlight) => (
@@ -62,8 +67,7 @@ function WorkExperience() {
                           ))}
                         </div>
                       </div>
-                    </div>
-                  )}
+                  </div>
                 </div>
               </article>
             );

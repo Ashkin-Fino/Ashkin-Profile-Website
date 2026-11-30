@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./Navbar.css";
 
 const menuItems = [
@@ -14,6 +14,7 @@ const menuItems = [
 function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggleRef = useRef(null);
 
   useEffect(() => {
     const sections = menuItems
@@ -34,7 +35,20 @@ function Navbar() {
 
   useEffect(() => {
     document.body.classList.toggle("nav-menu-open", menuOpen);
-    return () => document.body.classList.remove("nav-menu-open");
+    if (!menuOpen) return () => document.body.classList.remove("nav-menu-open");
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.classList.remove("nav-menu-open");
+    };
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
@@ -46,6 +60,7 @@ function Navbar() {
         <span className="navbar-brand-name">Ashkin Fino R</span>
       </a>
       <button
+        ref={menuToggleRef}
         className={`navbar-toggle ${menuOpen ? "is-open" : ""}`}
         type="button"
         aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
