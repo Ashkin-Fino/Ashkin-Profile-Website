@@ -6,11 +6,12 @@ function WorkExperience() {
   const [expandedId, setExpandedId] = useState(experiences[0]?.id ?? null);
 
   return (
-    <section id="work" className="section experience-section">
+    <section id="work" className="section experience-section ambient-grid">
+      <div className="experience-ambient-orb ambient-orb" aria-hidden="true" />
       <div className="container">
         <div className="experience-heading">
           <p className="section-kicker">Where I’ve worked</p>
-          <h2 className="section-title">Experience</h2>
+          <h2 className="section-title">A career built on <span className="accent-text">solving real problems.</span></h2>
           <p className="section-description">
             Growing through backend engineering, scientific data integrations,
             and cloud-based automation at Zifo R&amp;D Solutions.
@@ -18,7 +19,9 @@ function WorkExperience() {
         </div>
 
         <div className="experience-timeline" aria-label="Career timeline">
-          <div className="experience-track" aria-hidden="true" />
+          <div className="experience-track" aria-hidden="true">
+            <span />
+          </div>
           {experiences.map((experience, index) => {
             const expanded = expandedId === experience.id;
             return (
@@ -27,9 +30,10 @@ function WorkExperience() {
                 key={experience.id}
                 style={{ "--experience-index": index }}
               >
-                <span className="experience-marker" aria-hidden="true">
-                  <span />
-                </span>
+                <div className="experience-marker-wrap" aria-hidden="true">
+                  <span className="experience-marker"><span /></span>
+                  <span className="experience-marker-label">0{index + 1}</span>
+                </div>
                 <div className="experience-card surface-card">
                   <button
                     className="experience-card-toggle"
@@ -40,12 +44,12 @@ function WorkExperience() {
                     onClick={() => setExpandedId(expanded ? null : experience.id)}
                   >
                     <span className="experience-card-main">
-                      <span className="experience-company">{experience.company}</span>
+                      <span className="experience-card-overline">{experience.company}</span>
                       <span className="experience-role">{experience.title}</span>
                       <span className="experience-period">{experience.duration}</span>
                     </span>
                     <span className="experience-toggle-icon" aria-hidden="true">
-                      {expanded ? "−" : "+"}
+                      <span>{expanded ? "−" : "+"}</span>
                     </span>
                   </button>
                   <div
@@ -53,26 +57,29 @@ function WorkExperience() {
                     id={`experience-details-${experience.id}`}
                     hidden={!expanded}
                   >
-                      <p>{experience.summary}</p>
-                      <ul>
-                        {experience.highlights.map((highlight) => (
-                          <li key={highlight}>{highlight}</li>
+                    <p className="experience-summary">{experience.summary}</p>
+                    <ul>
+                      {experience.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                    <div className="experience-tech">
+                      <span className="experience-tech-label">Technologies & platforms</span>
+                      <div className="experience-tags">
+                        {experience.technologies.map((technology) => (
+                          <span key={technology}>{technology}</span>
                         ))}
-                      </ul>
-                      <div className="experience-tech">
-                        <span className="experience-tech-label">Technologies</span>
-                        <div className="experience-tags">
-                          {experience.technologies.map((technology) => (
-                            <span key={technology}>{technology}</span>
-                          ))}
-                        </div>
                       </div>
+                    </div>
                   </div>
                 </div>
               </article>
             );
           })}
         </div>
+        <p className="experience-footnote">
+          <span aria-hidden="true" /> Career progression · June 2023 — Present
+        </p>
       </div>
     </section>
   );
