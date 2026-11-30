@@ -2,24 +2,35 @@ import "./Education.css";
 import educationData from "./data/education_details.json";
 
 function Education() {
-    return (
-        <section id="education" className="education-section">
-            <h2>Education</h2>
-            <div className="education-timeline">
-                {educationData.map((edu) => (
-                    <div className="education-item" key={edu.id}>
-                        <div className="timeline-dot"></div>
-                        <div className="timeline-period">{edu.period}</div>
-                        <div className="timeline-card">
-                            <h3>{edu.degree}</h3>
-                            <p>{edu.school}</p>
-                            <small>{edu.details}</small>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </section>
-    );
+  return (
+    <section id="education" className="section education-section">
+      <div className="container">
+        <div className="education-heading">
+          <p className="section-kicker">Academic background</p>
+          <h2 className="section-title">Education</h2>
+          <p className="section-description">
+            The academic foundations behind my engineering journey.
+          </p>
+        </div>
+        <div className="education-timeline">
+          {educationData.map((education, index) => (
+            <article className="education-item" key={education.id}>
+              <div className="education-marker" aria-hidden="true"><span /></div>
+              <div className="education-card surface-card">
+                <div className="education-card-top">
+                  <span className="education-period">{education.period}</span>
+                  <span className="education-index">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h3>{education.degree}</h3>
+                <p className="education-school">{education.school}</p>
+                <p className="education-details">{education.details}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default Education;
