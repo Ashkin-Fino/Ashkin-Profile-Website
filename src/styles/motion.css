@@ -1,0 +1,92 @@
+/* Reusable motion and atmosphere primitives for the portfolio redesign. */
+.ambient-grid {
+  position: relative;
+  isolation: isolate;
+}
+.ambient-grid::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  content: "";
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 82%, transparent);
+  pointer-events: none;
+}
+.ambient-orb {
+  position: absolute;
+  width: clamp(12rem, 30vw, 28rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(85, 214, 245, 0.16), rgba(85, 214, 245, 0.035) 42%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: ambient-drift 16s ease-in-out infinite alternate;
+}
+.ambient-orb--violet {
+  background: radial-gradient(circle, rgba(155, 140, 255, 0.16), rgba(155, 140, 255, 0.035) 42%, transparent 72%);
+  animation-delay: -7s;
+}
+.glow-border {
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+}
+.glow-border:hover {
+  border-color: rgba(85, 214, 245, 0.42);
+  box-shadow: var(--glow-cyan);
+}
+.float-gently { animation: float-gently 7s ease-in-out infinite; }
+.pulse-glow { animation: pulse-glow 4.5s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up-in 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+.animate-fade-in { animation: fade-in 500ms ease both; }
+.light-sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.light-sweep::after {
+  position: absolute;
+  z-index: 0;
+  inset: -30% auto -30% -65%;
+  width: 42%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.055), transparent);
+  content: "";
+  pointer-events: none;
+  transform: skewX(-18deg);
+  transition: left 700ms ease;
+}
+.light-sweep:hover::after { left: 125%; }
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(0.96); }
+  to { transform: translate3d(4%, 3%, 0) scale(1.06); }
+}
+@keyframes float-gently {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -9px, 0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(85, 214, 245, 0.12)); }
+  50% { filter: drop-shadow(0 0 15px rgba(85, 214, 245, 0.28)); }
+}
+@keyframes fade-up-in {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .ambient-grid::before { background-size: 36px 36px; }
+  .ambient-orb { width: 14rem; }
+  .light-sweep::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb, .float-gently, .pulse-glow, .animate-fade-up, .animate-fade-in {
+    animation: none !important;
+  }
+  .light-sweep::after { display: none; }
+}

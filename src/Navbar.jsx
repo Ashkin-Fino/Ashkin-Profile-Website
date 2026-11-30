@@ -14,7 +14,15 @@ const menuItems = [
 function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuToggleRef = useRef(null);
+
+  useEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   useEffect(() => {
     const sections = menuItems
@@ -54,7 +62,7 @@ function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="navbar">
+    <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <a className="navbar-brand" href="#home" onClick={closeMenu} aria-label="Ashkin Fino R, home">
         <span className="navbar-brand-mark">A<span>.</span></span>
         <span className="navbar-brand-name">Ashkin Fino R</span>
@@ -78,6 +86,7 @@ function Navbar() {
             onClick={closeMenu}
             className={`navbar-link ${activeSection === id ? "active" : ""}`}
             aria-current={activeSection === id ? "location" : undefined}
+            tabIndex={menuOpen || window.innerWidth > 900 ? 0 : -1}
           >
             {label}
           </a>
