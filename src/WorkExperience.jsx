@@ -12,16 +12,24 @@ function WorkExperience() {
           <p className="section-kicker">Where I’ve worked</p>
           <h2 className="section-title">Experience</h2>
           <p className="section-description">
-            Building and integrating software across scientific data platforms,
-            backend services, and cloud environments.
+            Growing through backend engineering, scientific data integrations,
+            and cloud-based automation at Zifo R&amp;D Solutions.
           </p>
         </div>
-        <div className="experience-timeline">
-          {experiences.map((experience) => {
+
+        <div className="experience-timeline" aria-label="Career timeline">
+          <div className="experience-track" aria-hidden="true" />
+          {experiences.map((experience, index) => {
             const expanded = expandedId === experience.id;
             return (
-              <article className={`experience-item ${expanded ? "is-expanded" : ""}`} key={experience.id}>
-                <div className="experience-marker" aria-hidden="true"><span /></div>
+              <article
+                className={`experience-item ${expanded ? "is-expanded" : ""}`}
+                key={experience.id}
+                style={{ "--experience-index": index }}
+              >
+                <span className="experience-marker" aria-hidden="true">
+                  <span />
+                </span>
                 <div className="experience-card surface-card">
                   <button
                     className="experience-card-toggle"
@@ -34,24 +42,29 @@ function WorkExperience() {
                       <span className="experience-role">{experience.title}</span>
                       <span className="experience-period">{experience.duration}</span>
                     </span>
-                    <span className="experience-toggle-icon" aria-hidden="true">{expanded ? "−" : "+"}</span>
+                    <span className="experience-toggle-icon" aria-hidden="true">
+                      {expanded ? "−" : "+"}
+                    </span>
                   </button>
                   {expanded && (
                     <div className="experience-details">
                       <p>{experience.summary}</p>
                       <ul>
-                        {experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                        {experience.highlights.map((highlight) => (
+                          <li key={highlight}>{highlight}</li>
+                        ))}
                       </ul>
                       <div className="experience-tech">
                         <span className="experience-tech-label">Technologies</span>
                         <div className="experience-tags">
-                          {experience.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+                          {experience.technologies.map((technology) => (
+                            <span key={technology}>{technology}</span>
+                          ))}
                         </div>
                       </div>
                     </div>
                   )}
                 </div>
-                <span className="experience-date">{experience.period}</span>
               </article>
             );
           })}

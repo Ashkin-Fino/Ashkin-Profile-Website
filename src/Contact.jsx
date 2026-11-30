@@ -43,7 +43,7 @@ function Contact() {
             </div>
           </div>
           <div className="contact-grid">
-            {contacts.map((contact) => (
+            {contacts.filter((contact) => contact.name.toLowerCase() !== "email").map((contact) => (
               <a href={contact.link} key={contact.id} target={contact.name === "Email" || contact.name === "Phone" ? undefined : "_blank"} rel={contact.name === "Email" || contact.name === "Phone" ? undefined : "noopener noreferrer"} className="contact-card">
                 <span className="contact-icon" aria-hidden="true">{contact.icon}</span>
                 <span className="contact-info">

@@ -5,41 +5,28 @@
     "company": "Zifo R&D Solutions",
     "period": "Apr 2026 — Present",
     "duration": "April 2026 — Present",
-    "summary": "Developing backend integrations and data workflows for scientific and laboratory platforms, with a focus on reliable data movement between instruments and enterprise systems.",
+    "summary": "Developing Python-based laboratory integrations, event-driven AWS workflows, and experimental data pipelines for scientific platforms.",
     "highlights": [
-      "Contributed to Electronic Lab Notebook platform migrations involving more than 2 million records.",
-      "Developed Python-based instrument parsers supporting 5 laboratory instruments.",
-      "Worked on an event-driven Benchling–Waters Empower integration connecting 1 instrument/system.",
-      "Built experimental dataset ingestion workflows handling approximately 0.5–1 GB per run."
+      "Developed Python-based instrument parsers and integrations connecting 5 laboratory instruments with Benchling ELN through Tetra Data Platform, enabling automated laboratory data ingestion and removing human intervention completely.",
+      "Designed and implemented an AWS event-driven integration between Benchling and Waters Empower, enabling automated data synchronization and reducing user effort by 60%.",
+      "Designed database schemas and end-to-end data extraction and ingestion pipelines handling up to 1.5 GB of experimental datasets per run, supporting downstream analytics and ML/AI applications and increasing research effort by up to 25%."
     ],
-    "technologies": ["Python", "SQL", "AWS", "Benchling", "Waters Empower", "REST APIs", "Event-driven integrations"]
-  },
-  {
-    "id": "zifo-analyst",
-    "title": "Analyst",
-    "company": "Zifo R&D Solutions",
-    "period": "Jun 2025 — Mar 2026",
-    "duration": "June 2025 — March 2026",
-    "summary": "Worked on laboratory data platform migration and software quality automation, using APIs, Python, and JavaScript-based tooling.",
-    "highlights": [
-      "Developed data migration utilities to move information from a legacy archival system into SAPIO LIMS.",
-      "Designed and implemented automated regression testing scripts for a Node.js repository."
-    ],
-    "technologies": ["Python", "JavaScript", "Node.js", "SAPIO LIMS", "REST APIs", "Git", "Bitbucket", "Jira"]
+    "technologies": ["Python", "AWS", "SQL", "Benchling ELN", "Tetra Data Platform", "Waters Empower", "Event-driven integrations"]
   },
   {
     "id": "zifo-programmer-analyst",
     "title": "Programmer Analyst",
     "company": "Zifo R&D Solutions",
-    "period": "Jul 2024 — May 2025",
-    "duration": "July 2024 — May 2025",
-    "summary": "Developed ELN migration utilities and cloud-based integrations, working with database queries, APIs, and AWS services to move and synchronize scientific data.",
+    "period": "Jul 2024 — Mar 2026",
+    "duration": "July 2024 — March 2026",
+    "summary": "Independently developed ELN migration workflows and AWS integrations to automate scientific data movement and processing.",
     "highlights": [
-      "Developed Python-based data extraction and ingestion utilities for migrating E-Notebook data to Benchling ELN.",
-      "Implemented cloud integration workflows using AWS Step Functions, Lambda, S3, EventBridge, and SQS.",
-      "Worked with Oracle SQL and PostgreSQL across data extraction, staging, and integration workflows."
+      "Independently developed ETL migration workflows to migrate 2M+ records (2TB+) from Sapio, Labguru, and E-Notebook to Benchling using Python, SQL, Oracle queries, and REST APIs.",
+      "Built AWS event-driven integrations using S3, Lambda, Step Functions, SQS, EventBridge, and EC2 for automated processing across test, staging, and production environments.",
+      "Integrated the nf-core RNA-seq pipeline into Benchling workflows, enabling bulk RNA sequencing data processing within the scientific data platform and reducing manual effort by 80%.",
+      "Collaborated with cross-functional teams using GitHub, Bitbucket, and Jira to deliver integration enhancements through code reviews and Agile development."
     ],
-    "technologies": ["Python", "AWS Lambda", "Step Functions", "S3", "EventBridge", "SQS", "RDS", "Oracle SQL", "PostgreSQL", "REST APIs"]
+    "technologies": ["Python", "SQL", "Oracle", "AWS S3", "Lambda", "Step Functions", "SQS", "EventBridge", "EC2", "REST APIs", "GitHub", "Bitbucket", "Jira"]
   },
   {
     "id": "zifo-associate-analyst",
@@ -47,12 +34,11 @@
     "company": "Zifo R&D Solutions",
     "period": "Jun 2023 — Jun 2024",
     "duration": "June 2023 — June 2024",
-    "summary": "Built foundational backend and data migration solutions for laboratory platforms, using Java, Spring Boot, Python, and relational databases.",
+    "summary": "Developed Python scripts and REST API integrations supporting ELN migration and reliable laboratory data transfer.",
     "highlights": [
-      "Built a web application using Spring Boot, Hibernate, and MySQL as part of a training project.",
-      "Developed a Python tool to extract data from Labguru ELN and ingest it into Benchling ELN through APIs.",
-      "Supported migration of data from a file archival system to Benchling ELN."
+      "Developed Python scripts and REST API integrations supporting ELN migration and reliable laboratory data transfer, with zero data loss or transformation errors.",
+      "Completed technical training in Java, Python, Spring Boot, REST APIs, Benchling ELN, and GxP practices."
     ],
-    "technologies": ["Java", "Spring Boot", "Hibernate", "Python", "MySQL", "Benchling ELN", "Labguru ELN", "REST APIs"]
+    "technologies": ["Python", "Java", "Spring Boot", "REST APIs", "Benchling ELN", "GxP"]
   }
 ]

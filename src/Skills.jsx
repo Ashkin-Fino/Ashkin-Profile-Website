@@ -1,12 +1,12 @@
 import "./Skills.css";
 
 const skillGroups = [
-  { title: "Programming", description: "Languages and scripting", skills: ["Python", "Java", "SQL", "JavaScript"] },
-  { title: "Backend development", description: "Services, APIs, and application frameworks", skills: ["Spring Boot", "REST APIs", "Microservices", "Node.js"] },
-  { title: "AWS & cloud", description: "Cloud-native workflows and infrastructure", skills: ["AWS Lambda", "Step Functions", "S3", "EventBridge", "SQS", "RDS", "CloudFormation"] },
-  { title: "Databases", description: "Relational data and querying", skills: ["PostgreSQL", "MySQL", "Oracle SQL"] },
-  { title: "Data & integrations", description: "Scientific platforms and data movement", skills: ["ETL Pipelines", "ELN Migrations", "Instrument Parsers", "Benchling", "Waters Empower", "Labguru"] },
-  { title: "Tools & practices", description: "Development and delivery", skills: ["Git", "GitHub", "Bitbucket", "Jira", "Unit Testing"] },
+  { title: "Languages & Frameworks", description: "Programming languages and core frameworks", skills: ["Python", "Java", "JavaScript", "SQL"] },
+  { title: "Backend Development", description: "Services, APIs, and data workflows", skills: ["Spring Boot", "REST APIs", "ETL Pipelines", "API Integration"] },
+  { title: "Cloud", description: "AWS services and infrastructure", skills: ["AWS S3", "Lambda", "Step Functions", "SQS", "EventBridge", "EC2", "VPC", "RDS", "CloudFormation", "Terraform"] },
+  { title: "Databases", description: "Relational databases", skills: ["PostgreSQL", "MySQL"] },
+  { title: "AI & Tools", description: "AI technologies and development tools", skills: ["Generative AI", "MCP", "RAG", "Git", "Jira"] },
+  { title: "Frontend Development", description: "Web technologies and frontend tooling", skills: ["HTML", "CSS", "React.js", "Vite"] }
 ];
 
 function Skills() {
