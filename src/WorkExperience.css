@@ -9,7 +9,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
+  align-items: start;
   gap: 1.1rem;
   max-width: 1140px;
   margin-inline: auto;
@@ -64,7 +64,7 @@
 .experience-marker-label { color: var(--color-text-muted); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.12em; }
 .experience-card {
   min-width: 0;
-  height: 100%;
+  height: auto;
   overflow: hidden;
   box-shadow: none;
   background:
@@ -111,6 +111,7 @@
 .experience-toggle-icon > span { display: block; font-size: 1.2rem; font-weight: 450; line-height: 1; transform: translateY(-1px); }
 .experience-item.is-expanded .experience-toggle-icon { transform: rotate(180deg); border-color: var(--color-accent); background: rgba(85, 214, 245, 0.12); }
 .experience-details { padding: 0 1.35rem 1.4rem; animation: experience-details-in 260ms ease both; }
+.experience-details[hidden] { display: none; }
 .experience-summary { color: var(--color-text); font-size: var(--font-size-sm); font-weight: 550; line-height: 1.75; }
 .experience-details ul { display: grid; gap: 0.8rem; margin: 1.1rem 0 1.4rem; padding-left: 1.05rem; color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .experience-details li { padding-left: 0.18rem; line-height: 1.7; }

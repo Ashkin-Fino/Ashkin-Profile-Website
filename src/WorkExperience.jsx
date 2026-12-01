@@ -3,7 +3,17 @@ import "./WorkExperience.css";
 import experiences from "./data/work_experience.json";
 
 function WorkExperience() {
-  const [expandedId, setExpandedId] = useState(experiences[0]?.id ?? null);
+  const [expandedIds, setExpandedIds] = useState(() =>
+    experiences[0]?.id ? [experiences[0].id] : [],
+  );
+
+  const toggleExperience = (id) => {
+    setExpandedIds((current) =>
+      current.includes(id)
+        ? current.filter((expandedId) => expandedId !== id)
+        : [...current, id],
+    );
+  };
 
   return (
     <section id="work" className="section experience-section ambient-grid">
@@ -23,7 +33,7 @@ function WorkExperience() {
             <span />
           </div>
           {experiences.map((experience, index) => {
-            const expanded = expandedId === experience.id;
+            const expanded = expandedIds.includes(experience.id);
             return (
               <article
                 className={`experience-item ${expanded ? "is-expanded" : ""}`}
@@ -41,7 +51,7 @@ function WorkExperience() {
                     aria-expanded={expanded}
                     aria-label={`${expanded ? "Collapse" : "Expand"} details for ${experience.title}`}
                     aria-controls={`experience-details-${experience.id}`}
-                    onClick={() => setExpandedId(expanded ? null : experience.id)}
+                    onClick={() => toggleExperience(experience.id)}
                   >
                     <span className="experience-card-main">
                       <span className="experience-card-overline">{experience.company}</span>
