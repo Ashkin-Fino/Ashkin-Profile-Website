@@ -15,13 +15,26 @@ function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const menuToggleRef = useRef(null);
+  const navigationRef = useRef(null);
 
   useEffect(() => {
     const updateScrollState = () => setScrolled(window.scrollY > 24);
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 901px)");
+    const updateViewport = () => {
+      setIsDesktop(desktopQuery.matches);
+      if (desktopQuery.matches) setMenuOpen(false);
+    };
+    updateViewport();
+    desktopQuery.addEventListener("change", updateViewport);
+    return () => desktopQuery.removeEventListener("change", updateViewport);
   }, []);
 
   useEffect(() => {
@@ -42,12 +55,34 @@ function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle("nav-menu-open", menuOpen);
-    if (!menuOpen) return () => document.body.classList.remove("nav-menu-open");
+    document.body.classList.toggle("nav-menu-open", menuOpen && !isDesktop);
+    if (!menuOpen || isDesktop) {
+      return () => document.body.classList.remove("nav-menu-open");
+    }
+
+    navigationRef.current?.querySelector("a")?.focus();
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        menuToggleRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const links = navigationRef.current?.querySelectorAll("a");
+      if (!links?.length) return;
+      const first = links[0];
+      const last = links[links.length - 1];
+
+      if (event.shiftKey && document.activeElement === menuToggleRef.current) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        menuToggleRef.current?.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
         menuToggleRef.current?.focus();
       }
     };
@@ -57,7 +92,7 @@ function Navbar() {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.classList.remove("nav-menu-open");
     };
-  }, [menuOpen]);
+  }, [menuOpen, isDesktop]);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -78,7 +113,12 @@ function Navbar() {
       >
         <span /><span /><span />
       </button>
-      <nav id="primary-navigation" className={`navbar-links ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
+      <nav
+        ref={navigationRef}
+        id="primary-navigation"
+        className={`navbar-links ${menuOpen ? "is-open" : ""}`}
+        aria-label="Main navigation"
+      >
         {menuItems.map(({ id, label }) => (
           <a
             key={id}
@@ -86,7 +126,7 @@ function Navbar() {
             onClick={closeMenu}
             className={`navbar-link ${activeSection === id ? "active" : ""}`}
             aria-current={activeSection === id ? "location" : undefined}
-            tabIndex={menuOpen || window.innerWidth > 900 ? 0 : -1}
+            tabIndex={menuOpen || isDesktop ? 0 : -1}
           >
             {label}
           </a>
